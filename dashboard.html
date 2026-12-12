@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09070f"><title>SRJ VFX — Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script src="dashboard.js" defer></script>
+  <style>
+    body{min-height:100vh}.dash-wrap{max-width:1100px;margin:auto;padding:35px 22px 70px}.dash-head{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:28px}.dash-title{font-family:"Barlow Condensed";font-size:42px;font-weight:900}.dash-title em{color:var(--purple2);font-style:normal}.logout{background:transparent;border:1px solid var(--line);color:white;padding:10px 16px;cursor:pointer}.dash-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.dash-card{background:#100d17;border:1px solid var(--line);padding:24px;border-radius:8px}.dash-card h2{font-family:"Barlow Condensed";font-size:27px;margin:0 0 18px}.dash-card.full{grid-column:1/-1}
+    label{display:block;font-size:10px;letter-spacing:1px;font-weight:700;margin:13px 0 7px;color:#d6cddd}input,textarea,select{width:100%;padding:12px;background:#211a2a;border:1px solid #392849;color:white;border-radius:4px;font:inherit;font-size:13px}textarea{min-height:75px;resize:vertical}input[type=file]{padding:9px}input[type=checkbox]{width:auto}.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.save-btn{margin-top:18px;background:var(--purple);border:0;padding:13px 18px;color:white;font-weight:800;letter-spacing:1px;cursor:pointer}.status{font-size:12px;color:var(--purple2);min-height:18px;margin-top:12px}.design-list{display:grid;gap:10px}.design-row{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#1a1422;padding:13px;border:1px solid #30223c}.design-row strong{font-size:13px}.design-row small{display:block;color:var(--muted);margin-top:4px}.delete-btn{background:transparent;border:1px solid #81405d;color:#ff9fba;padding:8px 10px;cursor:pointer}
+    @media(max-width:700px){.dash-grid{grid-template-columns:1fr}.dash-card.full{grid-column:auto}.field-grid{grid-template-columns:1fr}.dash-head{align-items:flex-start;flex-direction:column}}
+  </style>
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="index.html"><img src="assets/srj-vfx-logo.png" alt="SRJ VFX logo"></a><span class="eyebrow">PRIVATE CONTROL ROOM</span><button class="logout" id="logout">LOG OUT</button></header>
+  <main class="dash-wrap">
+    <div class="dash-head"><div><p class="eyebrow"><span></span> CONTENT MANAGEMENT</p><div class="dash-title">SRJ VFX <em>DASHBOARD</em></div></div></div>
+    <div class="dash-grid">
+      <section class="dash-card">
+        <h2>ADD / UPDATE A CAR</h2>
+        <form id="carForm">
+          <input type="hidden" id="carId">
+          <label>DESIGN NAME</label><input id="carName" required placeholder="e.g. Purple Reaper">
+          <div class="field-grid">
+            <div><label>MANUFACTURER</label><input id="manufacturer" placeholder="Toyota"></div>
+            <div><label>MODEL</label><input id="model" placeholder="GR Supra"></div>
+          </div>
+          <div class="field-grid">
+            <div><label>YEAR</label><input id="carYear" placeholder="2024"></div>
+            <div><label>CATEGORY</label><input id="category" placeholder="Street / Racing"></div>
+          </div>
+          <label>DESCRIPTION</label><textarea id="description" placeholder="Tell visitors about this livery..."></textarea>
+          <label>FRONT VIEW IMAGE</label><input id="frontImage" type="file" accept="image/*">
+          <label>REAR VIEW IMAGE</label><input id="rearImage" type="file" accept="image/*">
+          <label>LEFT SIDE IMAGE</label><input id="leftImage" type="file" accept="image/*">
+          <label>RIGHT SIDE IMAGE</label><input id="rightImage" type="file" accept="image/*">
+          <label><input id="featured" type="checkbox"> FEATURE ON HOMEPAGE</label>
+          <label><input id="published" type="checkbox" checked> PUBLISH ON WEBSITE</label>
+          <button class="save-btn" type="submit">SAVE DESIGN</button><p class="status" id="carStatus"></p>
+        </form>
+      </section>
+      <section class="dash-card">
+        <h2>YOUR DESIGNS</h2><div class="design-list" id="designList">Loading designs...</div>
+      </section>
+      <section class="dash-card full">
+        <h2>WEBSITE SOUNDTRACK</h2>
+        <form id="musicForm">
+          <label>TRACK TITLE</label><input id="musicTitle" placeholder="SRJ VFX Theme">
+          <label>UPLOAD AUDIO FILE</label><input id="musicFile" type="file" accept="audio/*">
+          <button class="save-btn" type="submit">UPDATE SOUNDTRACK</button><p class="status" id="musicStatus"></p>
+        </form>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
